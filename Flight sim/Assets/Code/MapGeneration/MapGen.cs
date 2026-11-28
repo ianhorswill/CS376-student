@@ -5,7 +5,7 @@ public class MapGen : MonoBehaviour {
     public bool GenerateNewMap = true;
     public int Rows = 64;
     public int Cols = 64;
-    public float[,] Heights;
+    private float[,] Heights;
 
     [Header("Cragginess")]
     [Range(0f, 1f)]
@@ -19,7 +19,7 @@ public class MapGen : MonoBehaviour {
     
     void Start () {
         if (GenerateNewMap) {
-            Islands = FindObjectsByType<Island>(FindObjectsSortMode.None);
+            Islands = FindObjectsByType<Island>();
             InitializeMap();
             InitializeTerrain();
         }
